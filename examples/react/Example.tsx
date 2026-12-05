@@ -56,7 +56,7 @@ async function VideoGrid() {
         <div className="grid gap-x-4 gap-y-8 sm:grid-cols-3">
             {videos.map((v) => (
                 <article key={v.id} className="flex flex-col gap-3">
-                    <div data-pg-image-frame className="aspect-video overflow-hidden rounded-lg">
+                    <div data-pg-image-frame className="aspect-video flex flex-col items-center justify-center overflow-hidden rounded-lg">
                         <img data-pg-image src={v.cover} alt="" className="h-full w-full object-cover" />
                     </div>
                     <div className="flex gap-3">
