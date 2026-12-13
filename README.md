@@ -174,7 +174,10 @@ export default function Loading() {
 </Suspense>
 ```
 
-See [`examples/react/Example.tsx`](examples/react/Example.tsx).
+See [`examples/react/Example.tsx`](examples/react/Example.tsx): the same page
+as the static example — the cards (a timer stands in for the fetch, with
+"Load again"), the shapes and the table — with the Next wiring above in
+its comments.
 
 ## On a static page
 
