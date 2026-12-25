@@ -1,0 +1,259 @@
+/*
+ * The page's look, the same in the static and the React example: that of
+ * examples/static.
+ */
+
+:root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --fg: #18181b;
+    --muted: #6b6b72;
+    --line: #e4e4e0;
+    --hover: #f0f0ec;
+    color-scheme: light;
+}
+/* Dark: as the switch says — or the system, its default. */
+:root[data-scheme="dark"] {
+    --bg: #111113;
+    --surface: #1b1b1f;
+    --fg: #ededef;
+    --muted: #9a9aa3;
+    --line: #2c2c31;
+    --hover: #26262b;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    font:
+        16px/1.6 system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+}
+code {
+    font:
+        0.85em/1.4 ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+    background: var(--hover);
+    padding: 0.15em 0.4em;
+    border-radius: 0.35em;
+}
+img {
+    display: block;
+    color: transparent;
+}
+
+/* The skeleton every site of ours stands on: the page above, the footer
+   below, at the screen's bottom however short the page is. */
+.pg-body {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+.pg-bodyUp {
+    width: 100%;
+    flex: 1;
+    position: relative;
+}
+.pg-bodyDown {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* --- Page --- */
+main {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 3rem 1rem 6rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+}
+/* Clear of the bar along the edge. */
+@media (width >= 48rem) {
+    main {
+        padding-inline: 1.5rem;
+    }
+}
+/* Demo only (demo.css): this column is wide, so where the box at the top left
+   stands beside it the column moves over; above it, no gap under the box's room. */
+main::before {
+    margin-bottom: -3.5rem;
+}
+@media (width >= 80rem) {
+    main {
+        margin-left: max(17rem, (100% - 64rem) / 2);
+    }
+}
+.foot {
+    padding: 1.5rem 1.25rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+}
+h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+header > p,
+section > p {
+    color: var(--muted);
+    max-width: 44rem;
+}
+section > p + p,
+header > p + p {
+    margin-top: 0.5rem;
+}
+section > button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--surface);
+    margin-top: 1.25rem;
+}
+
+/* --- The cards: the same layout, stand-in or real --- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 2rem 1rem;
+    margin-top: 1.25rem;
+}
+.card {
+    display: grid;
+    gap: 0.75rem;
+}
+.cover {
+    aspect-ratio: 16 / 9;
+    border-radius: 0.6rem;
+}
+.meta {
+    display: flex;
+    gap: 0.75rem;
+}
+.lines {
+    flex: 1;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding-top: 0.15rem;
+}
+.avatar {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--hover);
+    font-size: 0.85rem;
+}
+.title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.channel {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+/* Two lines, always, as YouTube does: a one-line title keeps
+   the room its skeleton took, and a long one stops at two. */
+article .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-height: 2lh;
+}
+
+/* --- The shapes gallery --- */
+.shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1.5rem 1rem;
+    margin-top: 1.25rem;
+}
+figure {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+}
+figcaption {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    width: 100%;
+}
+th,
+td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+}
+th {
+    font-weight: 600;
+}
+td {
+    color: var(--muted);
+}
+
+/* The example's switches. */
+.switches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.scheme {
+    display: inline-flex;
+    width: fit-content;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.scheme button {
+    padding: 0.35rem 0.8rem;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: var(--muted);
+    background: none;
+    cursor: pointer;
+}
+.scheme button[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--fg);
+}

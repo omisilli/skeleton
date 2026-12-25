@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import "@plusguard/skeleton/index.css";
 import { initImage } from "@plusguard/image";
 import "@plusguard/image/index.css";
@@ -53,7 +53,7 @@ export const VIDEOS: Video[] = [
  * font and line-height, so the same height to the pixel, and nothing below
  * moves when the cards arrive.
  *
- *   .cover { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.6rem; }
+ *   .cover { aspect-ratio: 16 / 9; border-radius: 0.6rem; }
  *   .title { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
  *   .channel { font-size: 0.8rem; }
  */
@@ -88,7 +88,7 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
         <div className="cards" aria-busy="false" aria-label="Videos">
             {videos.map((v) => (
                 <article key={v.cover} className="card">
-                    <div className="cover" data-pg-image-frame>
+                    <div className="cover pg-imageGroup" data-pg-image-frame>
                         <img data-pg-image suppressHydrationWarning src={v.cover} width={800} height={533} alt="" />
                     </div>
                     <div className="meta">
@@ -180,6 +180,7 @@ export default function Example() {
                     shows its page before the videos load. CSS only: what decides when they go is your code (or
                     Next&apos;s <code>loading.tsx</code>).
                 </p>
+                <SchemeSwitch />
             </header>
 
             <section>
@@ -233,5 +234,52 @@ export default function Example() {
                 </p>
             </section>
         </main>
+    );
+}
+
+/* ---------- The example's own: the colour scheme, one for every example ---- */
+
+function useScheme() {
+    const value = useSyncExternalStore(
+        listen,
+        () => localStorage.getItem("pg-example-scheme") || "system",
+        () => "system",
+    );
+    const set = (next: string) => {
+        localStorage.setItem("pg-example-scheme", next);
+        dispatchEvent(new Event("pg-example:kept"));
+    };
+    return [value, set] as const;
+}
+function listen(changed: () => void) {
+    addEventListener("storage", changed);
+    addEventListener("pg-example:kept", changed);
+    return () => {
+        removeEventListener("storage", changed);
+        removeEventListener("pg-example:kept", changed);
+    };
+}
+
+function SchemeSwitch() {
+    const [choice, setChoice] = useScheme();
+    // Before the paint, not after it: no flash of the other one.
+    useLayoutEffect(() => {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => {
+            const dark = choice === "dark" || (choice === "system" && system.matches);
+            document.documentElement.dataset.scheme = dark ? "dark" : "light";
+        };
+        apply();
+        system.addEventListener("change", apply);
+        return () => system.removeEventListener("change", apply);
+    }, [choice]);
+    return (
+        <div className="scheme" role="group" aria-label="Colour scheme">
+            {["system", "light", "dark"].map((c) => (
+                <button key={c} type="button" aria-pressed={c === choice} onClick={() => setChoice(c)}>
+                    {c[0].toUpperCase() + c.slice(1)}
+                </button>
+            ))}
+        </div>
     );
 }

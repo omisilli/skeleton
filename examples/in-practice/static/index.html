@@ -1,0 +1,387 @@
+<!doctype html>
+<!-- skeleton, in practice: the same page as examples/static, the way we would
+     build it on a site — with our other packages doing their part:
+
+     loading-progress   the line along the top until the cards are here
+     image              the grey after skeleton's, until each file is there
+     scrollbar, Lenis   Plus Scroll: the page's scroll and its bar — what we
+                          recommend; the page works the same without them
+
+     And every picture a <picture>: AVIF where the browser takes it, JPEG where
+     not, and of either the file as wide as the picture is on this screen.
+
+     On the skeleton every site of ours has: .pg-body > .pg-bodyUp +
+     .pg-bodyDown. -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>skeleton — in practice</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.2/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/skeleton@2.0.3/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/loading-progress@1.3.2/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/scrollbar@1.1.4/index.css" />
+        <link rel="stylesheet" href="../example.css" />
+        <!-- Demo only, with demo.js below. -->
+        <link rel="stylesheet" href="../demo.css" />
+        <script>
+            // Light or dark before the first paint: the switch's choice — one for
+            // every example — or the system's.
+            (() => {
+                let choice = "system";
+                try {
+                    choice = localStorage.getItem("pg-example-scheme") || "system";
+                } catch {}
+                const dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+                document.documentElement.dataset.scheme = dark ? "dark" : "light";
+            })();
+        </script>
+    </head>
+    <body>
+        <!-- Demo only: the box at the top left — how long the made-up server
+             takes. On a site, leave out demo.js and demo.css. -->
+        <script src="demo.js"></script>
+
+        <!-- Written "loading": it runs from the first paint, and fills once the
+             page has loaded and nothing on it is aria-busy any more. -->
+        <div data-pg-loading-progress data-pg-loading-progress-state="loading"></div>
+
+        <!-- Our own bar along the edge. -->
+        <div data-pg-scrollbar>
+            <div data-pg-scrollbar-grip><div data-pg-scrollbar-thumb></div></div>
+        </div>
+
+        <!-- .pg-body, the skeleton: the page in .pg-bodyUp, the footer in
+             .pg-bodyDown. What is fixed over the page stands outside it. -->
+        <div class="pg-body">
+            <div class="pg-bodyUp">
+                <main>
+                    <header>
+                        <h1>skeleton</h1>
+                        <p>
+                            Grey boxes, circles and lines that stand in for content that has not arrived
+                            yet — the way YouTube shows its page before the videos load. CSS only: what
+                            decides when they go is your code (or Next's <code>loading.tsx</code>).
+                        </p>
+                        <p>
+                            The same page as the example, with our other packages at work:
+                            loading-progress, image and scrollbar. The cards come from a made-up
+                            server: skeleton's grey first, then image's in the same place while
+                            each file loads, then the picture. The shapes and the table are in
+                            the page itself, and wait for nothing.
+                        </p>
+                        <div class="switches">
+                            <div class="scheme" role="group" aria-label="Colour scheme">
+                                <button type="button" data-scheme-choice="system">System</button>
+                                <button type="button" data-scheme-choice="light">Light</button>
+                                <button type="button" data-scheme-choice="dark">Dark</button>
+                            </div>
+                            <div class="scheme" role="group" aria-label="Smooth scroll">
+                                <button type="button" data-lenis-choice="on" aria-pressed="true">Lenis</button>
+                                <button type="button" data-lenis-choice="off" aria-pressed="false">Without</button>
+                            </div>
+                            <div class="scheme" role="group" aria-label="Scrollbar">
+                                <button type="button" data-bar-choice="on" aria-pressed="true">Our scrollbar</button>
+                                <button type="button" data-bar-choice="off" aria-pressed="false">Browser's</button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <section>
+                        <h2>Before the data, then the cards</h2>
+                        <p>
+                            The cards take as long to "arrive" as the box at the top left says;
+                            until then, their skeleton — the same layout, drawn in grey, the same
+                            height to the pixel, so nothing below moves. Then each cover's image
+                            loads under the <code>image</code> package, whose grey is the same, so
+                            the hand-over is not seen. The line along the top runs until the cards
+                            are here.
+                        </p>
+                        <button type="button" id="again">Load again</button>
+                        <!-- The stand-in, in the page from the start: the card's layout, every
+                             part a skeleton. -->
+                        <div class="cards" id="cards" aria-busy="true" aria-label="Loading videos">
+                            <div class="card" aria-hidden="true">
+                                <div class="cover" data-pg-skeleton></div>
+                                <div class="meta">
+                                    <div data-pg-skeleton="circle" style="width: 2.25rem"></div>
+                                    <div class="lines">
+                                        <div data-pg-skeleton="text" class="title" style="--pg-skeleton-lines: 2"></div>
+                                        <div data-pg-skeleton="text" class="channel" style="--pg-skeleton-last: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" aria-hidden="true">
+                                <div class="cover" data-pg-skeleton></div>
+                                <div class="meta">
+                                    <div data-pg-skeleton="circle" style="width: 2.25rem"></div>
+                                    <div class="lines">
+                                        <div data-pg-skeleton="text" class="title" style="--pg-skeleton-lines: 2"></div>
+                                        <div data-pg-skeleton="text" class="channel" style="--pg-skeleton-last: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" aria-hidden="true">
+                                <div class="cover" data-pg-skeleton></div>
+                                <div class="meta">
+                                    <div data-pg-skeleton="circle" style="width: 2.25rem"></div>
+                                    <div class="lines">
+                                        <div data-pg-skeleton="text" class="title" style="--pg-skeleton-lines: 2"></div>
+                                        <div data-pg-skeleton="text" class="channel" style="--pg-skeleton-last: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" aria-hidden="true">
+                                <div class="cover" data-pg-skeleton></div>
+                                <div class="meta">
+                                    <div data-pg-skeleton="circle" style="width: 2.25rem"></div>
+                                    <div class="lines">
+                                        <div data-pg-skeleton="text" class="title" style="--pg-skeleton-lines: 2"></div>
+                                        <div data-pg-skeleton="text" class="channel" style="--pg-skeleton-last: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" aria-hidden="true">
+                                <div class="cover" data-pg-skeleton></div>
+                                <div class="meta">
+                                    <div data-pg-skeleton="circle" style="width: 2.25rem"></div>
+                                    <div class="lines">
+                                        <div data-pg-skeleton="text" class="title" style="--pg-skeleton-lines: 2"></div>
+                                        <div data-pg-skeleton="text" class="channel" style="--pg-skeleton-last: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" aria-hidden="true">
+                                <div class="cover" data-pg-skeleton></div>
+                                <div class="meta">
+                                    <div data-pg-skeleton="circle" style="width: 2.25rem"></div>
+                                    <div class="lines">
+                                        <div data-pg-skeleton="text" class="title" style="--pg-skeleton-lines: 2"></div>
+                                        <div data-pg-skeleton="text" class="channel" style="--pg-skeleton-last: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h2>Shapes</h2>
+                        <p>
+                            A box takes the size you give it. A circle takes a width. Text takes a line
+                            count and the font of the text it stands in for — it is exactly as tall —
+                            and its last line stops short, as text does.
+                        </p>
+                        <div class="shapes">
+                            <figure>
+                                <div data-pg-skeleton style="aspect-ratio: 16 / 9"></div>
+                                <figcaption><code>data-pg-skeleton</code> · a box, 16/9</figcaption>
+                            </figure>
+                            <figure>
+                                <div data-pg-skeleton="circle" style="width: 4rem"></div>
+                                <figcaption><code>="circle"</code> · width 4rem</figcaption>
+                            </figure>
+                            <figure>
+                                <div data-pg-skeleton="text" style="--pg-skeleton-lines: 3"></div>
+                                <figcaption><code>="text"</code> · <code>--pg-skeleton-lines: 3</code></figcaption>
+                            </figure>
+                            <figure>
+                                <div data-pg-skeleton="text" style="font-size: 1.75rem; --pg-skeleton-last: 100%"></div>
+                                <figcaption>A heading: a bigger font, one full line</figcaption>
+                            </figure>
+                            <figure>
+                                <div data-pg-skeleton style="height: 2.5rem; width: 8rem; --pg-skeleton-radius: 999px"></div>
+                                <figcaption>A pill-shaped button: <code>--pg-skeleton-radius</code></figcaption>
+                            </figure>
+                            <figure>
+                                <div data-pg-skeleton style="height: 4rem; --pg-skeleton-color: rgb(47 91 234 / 0.15)"></div>
+                                <figcaption>Your own grey: <code>--pg-skeleton-color</code></figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h2>skeleton or image</h2>
+                        <table>
+                            <tr>
+                                <th></th>
+                                <th>skeleton</th>
+                                <th>image</th>
+                            </tr>
+                            <tr>
+                                <th>Known yet</th>
+                                <td>Nothing: which picture, which title, how many</td>
+                                <td>The picture's address — only the file is on its way</td>
+                            </tr>
+                            <tr>
+                                <th>Stands in for</th>
+                                <td>The whole card: cover, avatar, title lines</td>
+                                <td>One picture</td>
+                            </tr>
+                            <tr>
+                                <th>Goes when</th>
+                                <td>Your data arrives and the real markup replaces it</td>
+                                <td>The file has loaded</td>
+                            </tr>
+                        </table>
+                        <p style="margin-top: 1rem">
+                            Each works alone. Together, one after the other, they cover a card from the
+                            first moment to the last pixel.
+                        </p>
+                    </section>
+                </main>
+            </div>
+
+            <div class="pg-bodyDown">
+                <footer class="foot">@plusguard/skeleton</footer>
+            </div>
+        </div>
+
+        <script type="module">
+            import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.2/dist/index.js";
+            import { initLoadingProgress, startLoading } from "https://cdn.jsdelivr.net/npm/@plusguard/loading-progress@1.3.2/dist/index.js";
+            import { initScrollbar } from "https://cdn.jsdelivr.net/npm/@plusguard/scrollbar@1.1.4/dist/index.js";
+
+            /* ---------- The packages ---------- */
+
+            // skeleton is CSS only: there is nothing to start.
+            initLoadingProgress();
+            initImage();
+            initScrollbar();
+
+            /* ---------- The cards, from the server ---------- */
+
+            const videos = [
+                ["horse-01", "A white horse at full gallop through the evening light", "Open Fields"],
+                ["horse-02", "Meeting a curious bay under a cloudy summer sky", "Stable Notes"],
+                ["horse-03", "High pastures: a chestnut against the snow line", "Open Fields"],
+                ["horse-04", "First weeks of a foal, from wobble to trot", "Young Ones"],
+                ["horse-05", "A black foal in spring grass", "Young Ones"],
+                ["horse-06", "Sunset on the beach, saddled and waiting", "Shorelines"],
+            ];
+
+            // On a site: await (await fetch("/api/videos")).json(). Here a timer is
+            // the server: it takes as long as the box at the top left says.
+            const fetchVideos = () => new Promise((done) => setTimeout(done, window.pgDemo.ms, videos));
+
+            // How wide a cover is drawn. "auto" first: Chrome measures a lazy one
+            // itself; the others read on.
+            const SIZES =
+                "auto, (min-width: 64rem) 20rem, (min-width: 48rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)";
+            const files = (name, type) => [320, 480, 800].map((w) => `../images/${name}-${w}.${type} ${w}w`).join(", ");
+
+            const card = ([name, title, channel]) => `
+                <article class="card">
+                    <div class="cover pg-imageGroup" data-pg-image-frame>
+                        <picture>
+                            <source type="image/avif" srcset="${files(name, "avif")}" sizes="${SIZES}" />
+                            <img data-pg-image loading="lazy" src="../images/${name}-480.jpg" srcset="${files(name, "jpg")}" sizes="${SIZES}" width="800" height="533" alt="" />
+                        </picture>
+                    </div>
+                    <div class="meta">
+                        <span class="avatar">${channel[0]}</span>
+                        <div class="lines">
+                            <h3 class="title">${title}</h3>
+                            <p class="channel">${channel}</p>
+                        </div>
+                    </div>
+                </article>`;
+
+            const cards = document.getElementById("cards");
+            const grey = cards.innerHTML;
+
+            // The answer in, in place of the grey. aria-busy is also what the line at
+            // the top waits for, with the page itself.
+            const load = async () => {
+                const found = await fetchVideos();
+                cards.innerHTML = found.map(card).join("");
+                cards.setAttribute("aria-busy", "false");
+                cards.setAttribute("aria-label", "Videos");
+            };
+            load();
+
+            // Asked for again: the grey, and the line.
+            document.getElementById("again").addEventListener("click", async () => {
+                if (cards.getAttribute("aria-busy") === "true") return;
+                cards.innerHTML = grey;
+                cards.setAttribute("aria-busy", "true");
+                cards.setAttribute("aria-label", "Loading videos");
+                const done = startLoading();
+                await load();
+                done();
+            });
+
+            /* ---------- Plus Scroll: Lenis and our own bar ---------- */
+
+            // Recommended, and on: start Lenis, and leave the bar in the page.
+            // autoToggle stops Lenis while something locks the page. Either works
+            // without the other.
+            const wanted = { lenis: true, bar: true };
+            let lenis = null;
+            const smooth = async (on) => {
+                if (!on) {
+                    lenis?.destroy();
+                    lenis = null;
+                    return;
+                }
+                const { default: Lenis } = await import("https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs");
+                if (lenis || !wanted.lenis) return;
+                lenis = new Lenis({ autoRaf: true, autoToggle: true });
+            };
+            // The bar taken hold of: a glide still running stops there.
+            const strip = document.querySelector("[data-pg-scrollbar]");
+            strip.addEventListener("pointerdown", () => lenis?.scrollTo(lenis.scroll, { immediate: true }));
+            smooth(true);
+
+            // The example's switches. With our strip out of the page, the
+            // browser's own bar shows.
+            const choices = (name, run) => {
+                const buttons = document.querySelectorAll(`[data-${name}-choice]`);
+                buttons.forEach((button) =>
+                    button.addEventListener("click", () => {
+                        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+                        wanted[name] = button.getAttribute(`data-${name}-choice`) === "on";
+                        run(wanted[name]);
+                    }),
+                );
+            };
+            choices("lenis", smooth);
+            choices("bar", (on) => (on ? document.body.prepend(strip) : strip.remove()));
+        </script>
+        <script>
+            // The colour-scheme switch: one choice for every example, kept in this
+            // browser — an example open in another tab follows it.
+            (() => {
+                const key = "pg-example-scheme";
+                const root = document.documentElement;
+                const system = matchMedia("(prefers-color-scheme: dark)");
+                const buttons = document.querySelectorAll("[data-scheme-choice]");
+                let choice = "system";
+                try {
+                    choice = localStorage.getItem(key) || "system";
+                } catch {}
+                const apply = () => {
+                    const dark = choice === "dark" || (choice === "system" && system.matches);
+                    root.dataset.scheme = dark ? "dark" : "light";
+                    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.schemeChoice === choice)));
+                };
+                buttons.forEach((b) =>
+                    b.addEventListener("click", () => {
+                        choice = b.dataset.schemeChoice;
+                        try {
+                            localStorage.setItem(key, choice);
+                        } catch {}
+                        apply();
+                    }),
+                );
+                system.addEventListener("change", apply);
+                addEventListener("storage", (e) => {
+                    if (e.key !== key) return;
+                    choice = e.newValue || "system";
+                    apply();
+                });
+                apply();
+            })();
+        </script>
+    </body>
+</html>

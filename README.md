@@ -209,3 +209,33 @@ The grey shapes are empty and are not read out. Put `aria-busy="true"` on
 the part that is loading — it tells screen readers that part is still
 coming — and `"false"` (or remove it) when the content is in. A short `aria-label` such as "Loading
 videos" says what is coming.
+
+## In practice, with our other packages
+
+The same page once more, the way we would build it on a site — start from
+this one: [`examples/in-practice/static`](examples/in-practice/static/index.html),
+[`examples/in-practice/react`](examples/in-practice/react/Example.tsx), and
+the look they share, [`example.css`](examples/in-practice/example.css).
+
+| Package            | What it does there                                                 |
+| ------------------ | ------------------------------------------------------------------ |
+| `loading-progress` | The line along the top, until nothing on the page is `aria-busy`   |
+| `image`            | The grey after skeleton's, in the same place, until each file is there |
+| `scrollbar`, Lenis | The page's scroll and its bar; skeleton needs to know of neither   |
+
+- **The grey is in the HTML itself**, not written by a script: it is there from
+  the first paint.
+- **Only what is fetched waits.** The cards are grey; the shapes and the table
+  come with the page, and have no skeleton.
+- **Asked for again** — "Load again" — the grey comes back and the line runs
+  once more: `startLoading()`, and the function it returns when the cards are in.
+- **Every picture is a `<picture>`:** AVIF and JPEG, with `srcset` and `sizes`.
+
+Lenis with our own bar is what we recommend, and what the page opens with;
+two switches at its top show it without either. It stands on the skeleton
+every site of ours has — the page in `.pg-bodyUp`, the footer in
+`.pg-bodyDown`, both in `.pg-body`.
+
+The box at the top left is the example's, not the page's: how long the
+made-up server takes, from 0 to 5 seconds. On a site, leave out its files —
+`demo.css`, `static/demo.js` and `react/DemoWait.tsx`.
